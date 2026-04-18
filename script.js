@@ -1,90 +1,113 @@
-// --- CONFIGURACIÓN DE DATOS ---
-const servicios = [
+// --- DATOS ---
+const serviciosData = [
     { n: "Consultoría Digital", i: "fa-chalkboard-teacher", d: "Estrategias de transformación." },
     { n: "Soluciones Móviles", i: "fa-mobile-alt", d: "Desarrollo iOS y Android." },
-    { n: "Evolución IT", i: "fa-sync", d: "Modernización de sistemas." },
+    { n: "Evolución IT", i: "fa-sync", d: "Modernización de sistemas legacy." },
     { n: "Soluciones Low-Code", i: "fa-code", d: "Entrega rápida de software." }
 ];
 
-const nosotros = {
-    m: "Nuestra misión es proveer soluciones tecnológicas innovadoras que impulsen el crecimiento de nuestros clientes.",
-    v: "Ser líderes regionales en consultoría de software, destacados por nuestra excelencia técnica."
-};
-
 const valores = ["Innovación", "Calidad Técnica", "Compromiso", "Ética"];
 
-// --- RENDERIZACIÓN DE CONTENIDO ---
-function cargarContenido() {
-    // 1. Servicios
-    const sContainer = document.getElementById('services-container');
-    if (sContainer) {
-        sContainer.innerHTML = ''; 
-        servicios.forEach(s => {
-            const div = document.createElement('div');
-            div.className = 'service-card';
-            div.innerHTML = `<i class="fas ${s.i}"></i><h3>${s.n}</h3><p>${s.d}</p>`;
-            sContainer.appendChild(div);
-        });
+// --- 1. RENDERIZADO ---
+function init() {
+    const sGrid = document.getElementById('services-container');
+    if (sGrid) {
+        sGrid.innerHTML = serviciosData.map(s => `
+            <div class="service-card">
+                <i class="fas ${s.i}"></i>
+                <h3>${s.n}</h3>
+                <p>${s.d}</p>
+            </div>
+        `).join('');
     }
 
-    // 2. Nosotros
-    const tContainer = document.getElementById('about-text-container');
-    if (tContainer) {
-        tContainer.innerHTML = `
-            <h2>Sobre Nosotros</h2>
-            <h3>Misión</h3><p>${nosotros.m}</p>
-            <h3>Visión</h3><p>${nosotros.v}</p>
-        `;
-    }
-
-    // 3. Valores (Limpieza total garantizada)
     const vList = document.getElementById('values-list');
     if (vList) {
-        vList.innerHTML = ''; 
-        valores.forEach(v => {
-            const li = document.createElement('li');
-            li.innerHTML = `<i class="fas fa-check-circle"></i> <span>${v}</span>`;
-            vList.appendChild(li);
-        });
+        vList.innerHTML = valores.map(v => `<li><i class="fas fa-check-circle"></i><span>${v}</span></li>`).join('');
+    }
+
+    const tContainer = document.getElementById('about-text-container');
+    if (tContainer) {
+        tContainer.innerHTML = `<h2>Sobre Nosotros</h2><h3>Misión</h3><p>Impulsar el crecimiento digital de nuestros clientes.</p><h3>Visión</h3><p>Liderar la consultoría tecnológica en Chile.</p>`;
     }
 }
 
-// --- EVENTOS INTERACTIVOS ---
+// --- 2. INTERACTIVIDAD SCROLL (Reveal y Active Menu) ---
+function handleScroll() {
+    // CORRECCIÓN REVEAL: Aplicamos a toda la sección fullscreen
+    const sections = document.querySelectorAll('.fullscreen-section');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-// 1. Modo Noche
-document.getElementById('checkbox').addEventListener('change', (e) => {
-    const theme = e.target.checked ? 'dark-mode' : 'light-mode';
-    document.body.className = theme;
-    localStorage.setItem('theme', theme);
-});
+    let current = "";
+    sections.forEach(s => {
+        // Efecto Reveal
+        const windowHeight = window.innerHeight;
+        const sectionTop = s.getBoundingClientRect().top;
+        if (sectionTop < windowHeight - 150) s.classList.add('active');
 
-// 2. Formulario y Consola
-document.getElementById('contact-form').addEventListener('submit', (e) => {
+        // Menú Activo
+        const sTop = s.offsetTop;
+        if (pageYOffset >= sTop - 150) current = s.getAttribute('id');
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) link.classList.add('active');
+    });
+}
+
+// --- 3. VALIDACIÓN DE FORMULARIO INTERACTIVA ---
+const form = document.getElementById('contact-form');
+const fields = {
+    nombre: { el: document.getElementById('nombre'), validate: (v) => v.length >= 3, msg: "Mínimo 3 caracteres" },
+    servicio: { el: document.getElementById('servicio'), validate: (v) => v !== "", msg: "Seleccione una opción" },
+    mensaje: { el: document.getElementById('mensaje'), validate: (v) => v.length >= 10, msg: "Mínimo 10 caracteres" }
+};
+
+function validateField(fieldKey) {
+    const field = fields[fieldKey];
+    const isValid = field.validate(field.el.value);
+    const errorEl = field.el.nextElementSibling;
+    
+    if (!isValid) {
+        field.el.classList.add('error-input');
+        errorEl.textContent = field.msg;
+    } else {
+        field.el.classList.remove('error-input');
+        errorEl.textContent = "";
+    }
+    return isValid;
+}
+
+// Validar mientras escriben (Input event)
+Object.keys(fields).forEach(key => fields[key].el.addEventListener('input', () => validateField(key)));
+
+form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data = {
-        nombre: document.getElementById('nombre').value,
-        servicio: document.getElementById('servicio').value,
-        mensaje: document.getElementById('mensaje').value,
-        timestamp: new Date().toLocaleString()
-    };
+    let formIsValid = true;
     
-    // REQUERIMIENTO: Mostrar en consola
-    console.log("%c--- NUEVO CONTACTO RECIBIDO ---", "color: #007bff; font-weight: bold; font-size: 14px;");
-    console.table(data);
+    // Validar todo al enviar
+    Object.keys(fields).forEach(key => { if (!validateField(key)) formIsValid = false; });
 
-    const status = document.getElementById('form-status');
-    status.innerHTML = "¡Mensaje enviado con éxito! (Revisar consola)";
-    status.style.color = "#28a745";
-    
-    e.target.reset();
+    if (formIsValid) {
+        const data = { n: fields.nombre.el.value, s: fields.servicio.el.value, m: fields.mensaje.el.value };
+        console.group("%c Formulario Enviado", "color: #28a745; font-weight: bold;");
+        console.table(data);
+        console.groupEnd();
+        
+        document.getElementById('form-status').innerHTML = "¡Éxito! Revisa la consola.";
+        document.getElementById('form-status').style.color = "#28a745";
+        form.reset();
+        setTimeout(() => document.getElementById('form-status').innerHTML = "", 3000);
+    }
 });
 
 // --- INICIALIZACIÓN ---
 document.addEventListener('DOMContentLoaded', () => {
-    // Restaurar tema guardado
-    const savedTheme = localStorage.getItem('theme') || 'light-mode';
-    document.body.className = savedTheme;
-    document.getElementById('checkbox').checked = (savedTheme === 'dark-mode');
-    
-    cargarContenido();
+    init();
+    handleScroll(); // Chequear posición inicial
+    window.addEventListener('scroll', handleScroll);
+    document.getElementById('checkbox').addEventListener('change', (e) => {
+        document.body.className = e.target.checked ? 'dark-mode' : 'light-mode';
+    });
 });

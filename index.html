@@ -17,10 +17,10 @@
             </div>
             <nav id="nav-menu">
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#contacto" class="btn-cta-nav">Contáctenos</a></li>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#contacto" class="btn-cta-nav nav-link">Contáctenos</a></li>
                 </ul>
             </nav>
             <div class="theme-switch-wrapper">
@@ -33,7 +33,7 @@
     </header>
 
     <main>
-        <section id="home" class="hero">
+        <section id="home" class="hero fullscreen-section reveal">
             <div class="container hero-container">
                 <div class="hero-content">
                     <h2>Soluciones <span class="highlight">Digitales</span></h2>
@@ -54,7 +54,7 @@ function innovar() {
             </div>
         </section>
 
-        <section id="servicios" class="services">
+        <section id="servicios" class="services fullscreen-section reveal">
             <div class="container">
                 <h2 class="section-title">Nuestros Servicios</h2>
                 <div id="services-container" class="services-grid">
@@ -62,7 +62,7 @@ function innovar() {
             </div>
         </section>
 
-        <section id="nosotros" class="about">
+        <section id="nosotros" class="about fullscreen-section reveal">
             <div class="container">
                 <div class="about-wrapper">
                     <div class="about-content" id="about-text-container">
@@ -76,38 +76,40 @@ function innovar() {
             </div>
         </section>
 
-        <section id="contacto" class="contact">
+        <section id="contacto" class="contact fullscreen-section reveal">
             <div class="container">
                 <h2 class="section-title">Hablemos de su Proyecto</h2>
                 <div class="contact-wrapper">
                     <div class="contact-form-container">
-                        <form id="contact-form">
+                        <form id="contact-form" novalidate>
                             <div class="form-group">
                                 <label for="nombre">Nombre Completo</label>
-                                <input type="text" id="nombre" required placeholder="Juan Pérez">
+                                <input type="text" id="nombre" placeholder="Juan Pérez">
+                                <small class="error-text"></small>
                             </div>
                             <div class="form-group">
                                 <label for="servicio">Servicio de Interés</label>
-                                <select id="servicio" required>
-                                    <option value="" disabled selected>Seleccione servicio...</option>
+                                <select id="servicio">
+                                    <option value="" selected disabled>Seleccione servicio...</option>
                                     <option value="consultoria">Consultoría Digital</option>
                                     <option value="multiexperiencia">Soluciones Multiexperiencia</option>
                                     <option value="evolucion">Evolución IT</option>
                                     <option value="lowcode">Soluciones Low-Code</option>
                                 </select>
+                                <small class="error-text"></small>
                             </div>
                             <div class="form-group">
                                 <label for="mensaje">Mensaje</label>
-                                <textarea id="mensaje" rows="4" required placeholder="Cuéntenos su requerimiento..."></textarea>
+                                <textarea id="mensaje" rows="4" placeholder="Cuéntenos su requerimiento..."></textarea>
+                                <small class="error-text"></small>
                             </div>
                             <button type="submit" class="btn-submit">Enviar Solicitud</button>
                             <div id="form-status" class="form-status"></div>
                         </form>
                     </div>
                     <div class="contact-info">
-                        <h3>Información de Contacto</h3>
-                        <p><i class="fas fa-map-marker-alt"></i> Av. Providencia 1234, Oficina 601</p>
-                        <p><i class="fas fa-city"></i> Providencia, Santiago, Chile</p>
+                        <h3>Datos de Contacto</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Providencia 1234, Santiago</p>
                         <p><i class="fas fa-phone-alt"></i> +56 2 1234 5678</p>
                         <p><i class="fas fa-envelope"></i> info@coningenio.cl</p>
                     </div>
