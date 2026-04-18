@@ -7,7 +7,9 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body class="light-mode"> <header>
+<body class="light-mode"> 
+    
+    <header>
         <div class="container header-container">
             <div class="logo">
                 <h1>Con<span class="highlight">Ingenio</span></h1>
@@ -24,17 +26,9 @@
             <div class="theme-switch-wrapper">
                 <label class="theme-switch" for="checkbox">
                     <input type="checkbox" id="checkbox" />
-                    <div class="slider round">
-                        <i class="fas fa-sun icon-sun"></i>
-                        <i class="fas fa-moon icon-moon"></i>
-                    </div>
+                    <div class="slider round"></div>
                 </label>
             </div>
-            <button class="menu-toggle" aria-label="Abrir menú">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
         </div>
     </header>
 
@@ -42,19 +36,18 @@
         <section id="home" class="hero">
             <div class="container hero-container">
                 <div class="hero-content">
-                    <h2>Transformamos ideas en <br><span class="highlight">Soluciones Digitales</span></h2>
-                    <p>Consultoría experta y desarrollo de software a medida para impulsar la evolución tecnológica de su empresa.</p>
+                    <h2>Soluciones <span class="highlight">Digitales</span></h2>
+                    <p>Consultoría experta y desarrollo de software a medida en Santiago.</p>
                     <div class="hero-btns">
                         <a href="#servicios" class="btn-primary">Ver Servicios</a>
-                        <a href="#contacto" class="btn-secondary">Solicitar Cotización</a>
+                        <a href="#contacto" class="btn-secondary">Cotizar</a>
                     </div>
                 </div>
                 <div class="hero-mockup">
                     <div class="code-window">
-                        <div class="window-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-                        <pre><code><span class="keyword">const</span> empresa = <span class="string">'ConIngenio'</span>;
-<span class="keyword">function</span> innovar() {
-  <span class="built_in">console</span>.log(<span class="string">'Creando valor...'</span>);
+                        <pre><code>const dev = "ConIngenio";
+function innovar() {
+  return "Solución";
 }</code></pre>
                     </div>
                 </div>
@@ -64,11 +57,8 @@
         <section id="servicios" class="services">
             <div class="container">
                 <h2 class="section-title">Nuestros Servicios</h2>
-                <p class="section-subtitle">Soluciones integrales adaptadas a las necesidades del mercado actual.</p>
-                
                 <div id="services-container" class="services-grid">
-                    <p class="loading-text">Cargando servicios...</p>
-                </div>
+                    </div>
             </div>
         </section>
 
@@ -76,16 +66,11 @@
             <div class="container">
                 <div class="about-wrapper">
                     <div class="about-content" id="about-text-container">
-                        <p class="loading-text">Cargando información corporativa...</p>
-                    </div>
+                        </div>
                     <div class="about-values">
                         <h3>Nuestros Valores</h3>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></span> Innovación Constante</li>
-                            <li><i class="fas fa-check-circle"></span> Calidad Técnica</li>
-                            <li><i class="fas fa-check-circle"></span> Compromiso con el Cliente</li>
-                            <li><i class="fas fa-check-circle"></span> Ética Profesional</li>
-                        </ul>
+                        <ul id="values-list">
+                            </ul>
                     </div>
                 </div>
             </div>
@@ -95,56 +80,36 @@
             <div class="container">
                 <h2 class="section-title">Hablemos de su Proyecto</h2>
                 <div class="contact-wrapper">
-                    
                     <div class="contact-form-container">
                         <form id="contact-form">
                             <div class="form-group">
-                                <label for="nombre">Nombre Completo *</label>
-                                <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
-                                <span class="error-message" id="error-nombre"></span>
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" required placeholder="Juan Pérez">
                             </div>
-
                             <div class="form-group">
-                                <label for="servicio">Servicio de Interés *</label>
-                                <select id="servicio" name="servicio" required>
-                                    <option value="" disabled selected>Seleccione un servicio...</option>
+                                <label for="servicio">Servicio de Interés</label>
+                                <select id="servicio" required>
+                                    <option value="" disabled selected>Seleccione servicio...</option>
                                     <option value="consultoria">Consultoría Digital</option>
                                     <option value="multiexperiencia">Soluciones Multiexperiencia</option>
-                                    <option value="evolucion">Evolución de Ecosistemas</option>
+                                    <option value="evolucion">Evolución IT</option>
                                     <option value="lowcode">Soluciones Low-Code</option>
                                 </select>
-                                <span class="error-message" id="error-servicio"></span>
                             </div>
-
                             <div class="form-group">
-                                <label for="mensaje">Mensaje *</label>
-                                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntenos sobre su requerimiento..." required></textarea>
-                                <span class="error-message" id="error-mensaje"></span>
+                                <label for="mensaje">Mensaje</label>
+                                <textarea id="mensaje" rows="4" required placeholder="Cuéntenos su requerimiento..."></textarea>
                             </div>
-
                             <button type="submit" class="btn-submit">Enviar Solicitud</button>
                             <div id="form-status" class="form-status"></div>
                         </form>
                     </div>
-
                     <div class="contact-info">
                         <h3>Información de Contacto</h3>
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <p>Av. Providencia 1234, Oficina 601<br>Providencia, Santiago, Chile</p>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-phone-alt"></i>
-                            <p>+56 2 1234 5678</p>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-envelope"></i>
-                            <p>info@coningenio.cl</p>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-globe"></i>
-                            <p>www.coningenio.cl</p>
-                        </div>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Providencia 1234, Oficina 601</p>
+                        <p><i class="fas fa-city"></i> Providencia, Santiago, Chile</p>
+                        <p><i class="fas fa-phone-alt"></i> +56 2 1234 5678</p>
+                        <p><i class="fas fa-envelope"></i> info@coningenio.cl</p>
                     </div>
                 </div>
             </div>
@@ -153,155 +118,10 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 ConIngenio. Todos los derechos reservados.</p>
+            <p>&copy; 2026 ConIngenio.cl - Santiago, Chile</p>
         </div>
     </footer>
 
-    <script>
-        // --- 1. LÓGICA MODO DÍA / NOCHE ---
-        const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
-        const body = document.body;
-
-        function switchTheme(e) {
-            if (e.target.checked) {
-                body.classList.remove('light-mode');
-                body.classList.add('dark-mode');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                body.classList.remove('dark-mode');
-                body.classList.add('light-mode');
-                localStorage.setItem('theme', 'light');
-            }    
-        }
-
-        toggleSwitch.addEventListener('change', switchTheme, false);
-
-        // Guardar preferencia del usuario
-        const currentTheme = localStorage.getItem('theme');
-        if (currentTheme) {
-            body.classList.add(currentTheme + '-mode');
-            if (currentTheme === 'dark') {
-                toggleSwitch.checked = true;
-            }
-        }
-
-        // --- MÓVIL: MENÚ HAMBURGUESA ---
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.querySelector('#nav-menu ul');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('showing');
-            menuToggle.classList.toggle('active');
-        });
-
-        // --- 2. SIMULACIÓN DE CARGA DE DATOS (ENDPOINTS) ---
-        // Dado que no se puede hacer fetch real a endpoints HTTPS externos desde un archivo local
-        // por políticas de CORS, simulo la estructura de datos que devolverían los endpoints solicitados.
-
-        const mockServiciosData = [
-            { id: 1, name: "Consultoría Digital", description: "Definimos su hoja de ruta tecnológica para maximizar la eficiencia y competitividad.", icon: "fa-chalkboard-teacher" },
-            { id: 2, name: "Soluciones Multiexperiencia", description: "Desarrollamos aplicaciones consistentes en web, móvil, wearables y conversacionales.", icon: "fa-mobile-alt" },
-            { id: 3, name: "Evolución de Ecosistemas", description: "Modernizamos sus sistemas legacy integrándolos con tecnologías modernas.", icon: "fa-sync" },
-            { id: 4, name: "Soluciones Low-Code", description: "Aceleramos la entrega de aplicaciones de negocio con plataformas de desarrollo rápido.", icon: "fa-code" }
-        ];
-
-        const mockNosotrosData = {
-            mision: "Nuestra misión es proveer soluciones tecnológicas innovadoras y de alta calidad que impulsen el crecimiento y la transformación digital de nuestros clientes.",
-            vision: "Ser reconocidos líderes en el mercado de consultoría y desarrollo de software en Latinoamérica, destacados por nuestra excelencia técnica y compromiso."
-        };
-
-        function renderServicios() {
-            const container = document.getElementById('services-container');
-            container.innerHTML = ''; // Limpiar cargando
-            
-            mockServiciosData.forEach(service => {
-                const card = document.createElement('div');
-                card.className = 'service-card';
-                card.innerHTML = `
-                    <i class="fas ${service.icon} service-icon"></i>
-                    <h3>${service.name}</h3>
-                    <p>${service.description}</p>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function renderNosotros() {
-            const container = document.getElementById('about-text-container');
-            container.innerHTML = `
-                <h2>Sobre Nosotros</h2>
-                <h3>Misión</h3>
-                <p>${mockNosotrosData.mision}</p>
-                <h3>Visión</h3>
-                <p>${mockNosotrosData.vision}</p>
-            `;
-        }
-
-        // Simular delay de red y cargar
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                renderServicios();
-                renderNosotros();
-            }, 500); // 0.5s de delay simulado
-        });
-
-
-        // --- 3. VALIDACIÓN DE FORMULARIO Y SALIDA POR CONSOLA ---
-        const contactForm = document.getElementById('contact-form');
-        const formStatus = document.getElementById('form-status');
-
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevenir envío real
-            
-            // Limpiar errores previos
-            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
-            document.querySelectorAll('input, select, textarea').forEach(el => el.classList.remove('error-input'));
-            formStatus.textContent = '';
-            formStatus.className = 'form-status';
-
-            let isValid = true;
-
-            // Obtener valores
-            const nombre = document.getElementById('nombre').value.trim();
-            const servicio = document.getElementById('servicio').value;
-            const mensaje = document.getElementById('mensaje').value.trim();
-
-            // Validaciones
-            if (nombre.length < 3) {
-                document.getElementById('error-nombre').textContent = 'El nombre debe tener al menos 3 caracteres.';
-                document.getElementById('nombre').classList.add('error-input');
-                isValid = false;
-            }
-
-            if (!servicio) {
-                document.getElementById('error-servicio').textContent = 'Por favor, seleccione un servicio.';
-                document.getElementById('servicio').classList.add('error-input');
-                isValid = false;
-            }
-
-            if (mensaje.length < 10) {
-                document.getElementById('error-mensaje').textContent = 'El mensaje debe tener al menos 10 caracteres.';
-                document.getElementById('mensaje').classList.add('error-input');
-                isValid = false;
-            }
-
-            if (isValid) {
-                // --- REQUERIMIENTO: VISUALIZADO POR CONSOLA ---
-                console.log("%c--- NUEVA SOLICITUD DE CONTACTO ---", "color: #007bff; font-weight: bold; font-size: 1.2em;");
-                console.log(`Nombre Completo: ${nombre}`);
-                console.log(`Servicio Seleccionado: ${document.getElementById('servicio').options[document.getElementById('servicio').selectedIndex].text}`);
-                console.log(`Mensaje: ${mensaje}`);
-                console.log("-------------------------------------");
-
-                // Mostrar éxito en UI
-                formStatus.textContent = '¡Mensaje enviado con éxito! Revise la consola del navegador (F12) para ver los datos.';
-                formStatus.classList.add('success');
-                contactForm.reset();
-            } else {
-                formStatus.textContent = 'Por favor, corrija los errores en el formulario.';
-                formStatus.classList.add('error');
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
