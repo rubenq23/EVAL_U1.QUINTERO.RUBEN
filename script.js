@@ -8,13 +8,12 @@ const serviciosData = [
 
 const valores = ["Innovación", "Calidad Técnica", "Compromiso", "Ética"];
 
-// --- 1. RENDERIZADO ---
+// --- 1. RENDERIZADO (Diseño Inmersivo) ---
 function init() {
     const sGrid = document.getElementById('services-container');
     if (sGrid) {
         sGrid.innerHTML = serviciosData.map(s => `
-            <div class="service-card">
-                <i class="fas ${s.i}"></i>
+            <div class="service-card reveal-item"> <i class="fas ${s.i}"></i>
                 <h3>${s.n}</h3>
                 <p>${s.d}</p>
             </div>
@@ -23,19 +22,25 @@ function init() {
 
     const vList = document.getElementById('values-list');
     if (vList) {
-        vList.innerHTML = valores.map(v => `<li><i class="fas fa-check-circle"></i><span>${v}</span></li>`).join('');
+        // CORRECCIÓN JS: Limpieza estricta de valores
+        vList.innerHTML = ''; 
+        valores.forEach(v => {
+            const li = document.createElement('li');
+            li.innerHTML = `<i class="fas fa-check-circle"></i><span>${v}</span>`;
+            vList.appendChild(li);
+        });
     }
 
     const tContainer = document.getElementById('about-text-container');
     if (tContainer) {
-        tContainer.innerHTML = `<h2>Sobre Nosotros</h2><h3>Misión</h3><p>Impulsar el crecimiento digital de nuestros clientes.</p><h3>Visión</h3><p>Liderar la consultoría tecnológica en Chile.</p>`;
+        tContainer.innerHTML = `<h2>Sobre Nosotros</h2><div class="about-item"><h3>Misión</h3><p>Impulsar el crecimiento digital.</p></div><div class="about-item"><h3>Visión</h3><p>Liderar la consultoría IT regional.</p></div>`;
     }
 }
 
 // --- 2. INTERACTIVIDAD SCROLL (Reveal y Active Menu) ---
 function handleScroll() {
-    // CORRECCIÓN REVEAL: Aplicamos a toda la sección fullscreen
-    const sections = document.querySelectorAll('.fullscreen-section');
+    // CORRECCIÓN REVEAL: Aplicamos a toda la sección fullscreen y a items individuales de servicios
+    const sections = document.querySelectorAll('.fullscreen-section, .reveal-item');
     const navLinks = document.querySelectorAll('.nav-link');
 
     let current = "";
@@ -45,9 +50,11 @@ function handleScroll() {
         const sectionTop = s.getBoundingClientRect().top;
         if (sectionTop < windowHeight - 150) s.classList.add('active');
 
-        // Menú Activo
-        const sTop = s.offsetTop;
-        if (pageYOffset >= sTop - 150) current = s.getAttribute('id');
+        // Menú Activo (solo para secciones completas con ID)
+        if(s.hasAttribute('id')) {
+            const sTop = s.offsetTop;
+            if (pageYOffset >= sTop - 150) current = s.getAttribute('id');
+        }
     });
 
     navLinks.forEach(link => {

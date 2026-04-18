@@ -32,23 +32,64 @@ input:checked + .slider:before { transform: translateX(21px); }
 .fullscreen-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 0; border-bottom: 1px solid var(--border); }
 .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
 
-/* Home restaurado */
+/* --- HOME REDISEÑO --- */
 .hero { padding-top: calc(var(--header-height) + 20px); }
 .hero-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.hero-content h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+.hero-content h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 15px; }
 
-/* Servicios restaurado horizontal */
-.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
-.service-card { background: var(--card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); text-align: center; transition: 0.3s; }
+/* Separación requerida en Home */
+.hero-description { font-size: 1.2rem; margin-bottom: 60px; color: var(--text-light); } 
+
+/* GitBash Mockup */
+.gitbash-window { background: #1e1e1e; color: #f1f1f1; border-radius: 8px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.5); font-family: 'Consolas', 'Monaco', monospace; }
+.window-header { background: #3c3c3c; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #444; }
+.window-header .circles { display: flex; gap: 6px; }
+.dot { height: 12px; width: 12px; border-radius: 50%; display: block; }
+.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+.window-header .title { font-size: 0.8rem; color: #bbb; margin-left: auto; margin-right: auto;}
+.window-body { padding: 20px; font-size: 0.9rem; line-height: 1.5; }
+/* Sintaxis Prompt GitBash */
+.prompt { color: #2ecc71; }
+.path { color: #3498db; }
+.git { color: #e74c3c; }
+.command { color: #f1c40f; }
+.string { color: #e67e22; }
+
+/* --- SERVICIOS REDISEÑO HORIZONTAL --- */
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; width: 100%; }
+.service-card { background: var(--card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); text-align: center; transition: 0.3s; height: 100%; }
 .service-card:hover { transform: translateY(-10px); border-color: var(--accent); }
 .service-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 15px; }
 
-/* Nosotros */
-.about-wrapper { display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
-.about-values li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 600; color: #28a745; }
+/* --- NOSOTROS REDISEÑO (SPA INMERSIVO) --- */
+.about-wrapper { display: grid; grid-template-columns: 2fr 1fr; gap: 80px; align-items: start;} /* Más separación */
 
-/* Contacto */
+/* Recuadros Contenedores */
+.about-card { background: var(--card); padding: 40px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.about-card h2 { font-size: 2rem; margin-bottom: 25px; }
+.about-item { margin-bottom: 25px; }
+.about-card h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+/* Lista de Valores Interactiva */
+.about-values ul { list-style: none; margin-top: 20px; }
+.about-values li { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; font-weight: 600; color: #28a745; 
+    transition: 0.3s ease; /* Transición para Hover */
+    padding: 10px; border-radius: 6px; cursor: pointer;
+}
+.about-values i { color: #28a745; transition: 0.3s; }
+
+/* Hover sobre items de valores (Nueva Interactividad Visual) */
+.about-values li:hover { 
+    transform: scale(1.08) translateY(-3px); /* Aumenta tamaño y sube */
+    background: var(--card); /* Fondo para que se note la sombra */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra al frente */
+    color: var(--accent); /* Cambia texto a azul */
+}
+.about-values li:hover i { color: var(--accent); } /* Cambia icono a azul */
+
+/* --- CONTACTO (Mismo diseño, Validaciones JS) --- */
 .contact-wrapper { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+.contact-form-container form { background: var(--card); padding: 30px; border-radius: 12px; border: 1px solid var(--border);}
 .form-group { margin-bottom: 15px; }
 input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; }
 .error-input { border-color: #dc3545 !important; }
@@ -61,8 +102,12 @@ input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--bo
 .btn-secondary { border: 2px solid var(--accent); color: var(--accent); }
 .btn-cta-nav { background: #28a745; color: white !important; }
 
-/* Reveal Animation */
+/* Reveal Animation (JS) */
 .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
 .reveal.active { opacity: 1; transform: translateY(0); }
 
-@media (max-width: 768px) { .hero-container, .about-wrapper, .contact-wrapper { grid-template-columns: 1fr; text-align: center; } nav { display: none; } }
+@media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) { .hero-container, .about-wrapper, .contact-wrapper { grid-template-columns: 1fr; text-align: center; } nav { display: none; } .services-grid { grid-template-columns: 1fr; }}
